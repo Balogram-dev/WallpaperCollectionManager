@@ -1,0 +1,453 @@
+# Complete Wallpaper Collection, Downloading, Processing & Organization
+
+## Project Objective
+
+I want you to turn the existing wallpaper collection into a properly organized, high-quality wallpaper library.
+
+This is not just a downloading task. I want you to inspect all existing wallpapers, discover and download additional wallpapers from the supplied Pinterest search, process them where necessary, remove duplicates, categorize everything, and create an easy-to-browse collection.
+
+The final result should be a clean, searchable, professionally organized wallpaper library that I can easily navigate and use across my laptop, desktop, mobile devices, and multiple monitors.
+
+**Pinterest Source:**
+
+1. https://www.pinterest.com/search/pins/?q=8k%20wallpaper%20laptop%201920x1080&rs=ac&len=19&source_id=ac_Yj6YIR1c&eq=8k%20wallpaper%20laptop&etslf=10366
+
+2. https://www.pinterest.com/search/pins/?q=8k%20wallpaper%20for%20laptop%201920x1080%20games&rs=typed
+
+3. https://www.pinterest.com/search/pins/?q=wallpaper+pc+1920x1080+full+hd+4k+gaming+laptop+horizontal&rs=guide&journey_depth=2&source_module_id=OB_wallpaper%2520pc%25201920x1080%2520full%2520hd%25204k%2520gaming%2520laptop_7dbc4f66-2fcd-4b8d-9436-10dddc60d993&add_refine=Horizontal%7Cguide%7Cword%7C7&filter_genai=true
+
+4. https://www.pinterest.com/search/pins/?q=pc%20wallpaper%201920x1080%20full%20hd%20aesthetic%20landscape&rs=typed
+
+5. https://www.pinterest.com/search/pins/?q=aesthetic%20wallpaper%20pc%201920x1080%20full%20hd%204k%20landscape&rs=guide&journey_depth=1&source_module_id=OB_aesthetic%2520wallpaper%2520pc%25201920x1080%2520full%2520hd%25204k%2520landscape_4b31e47f-e5bc-416f-97d0-802907177ec8&add_refine=4k%7Cguide%7Cword%7C7
+
+
+
+## 1. Inspect Existing Wallpapers First
+
+Before downloading anything, inspect the entire project to locate all existing wallpaper directories and image files.
+
+- Identify every existing wallpaper.
+- Check image dimensions, resolution, format, and orientation.
+- Identify incorrectly rotated images.
+- Identify duplicate images.
+- Identify wallpapers that are poorly organized or incorrectly named.
+- Identify images that need processing or conversion.
+
+Do not ignore existing wallpapers. Apply the same organization and processing standards to both existing and newly downloaded images.
+
+Do not delete or overwrite original images without ensuring they are safely preserved.
+
+## 2. Download New Wallpapers
+
+Explore the supplied Pinterest search results and download suitable high-quality wallpapers.
+
+Prioritize:
+
+- Genuine 8K wallpapers.
+- Genuine 4K wallpapers.
+- Full HD wallpapers (1920 × 1080).
+- High-quality desktop and laptop wallpapers.
+- Minimalist, aesthetic, premium, and visually appealing designs.
+
+Requirements:
+
+- Download the highest-quality original image available.
+- Avoid low-resolution Pinterest thumbnails.
+- Preserve original image quality.
+- Avoid downloading duplicates.
+- Use legitimate download sources and respect copyright, licensing, and platform access restrictions.
+- Do not bypass authentication, access controls, or protected content.
+- Where an original image cannot be accessed, identify the limitation rather than downloading a misleading low-quality alternative.
+
+## 3. Create a Proper Folder Structure
+
+Organize the collection into a clear and logical directory structure.
+
+Use the following as the initial structure:
+
+```text
+Wallpapers/
+│
+├── Desktop-Landscape/
+│   ├── 8K/
+│   ├── 4K/
+│   ├── Full-HD/
+│   └── Other-Resolutions/
+│
+├── Portrait-Mobile/
+│   ├── 8K/
+│   ├── 4K/
+│   ├── Full-HD/
+│   └── Other-Resolutions/
+│
+├── Ultra-Wide/
+│   ├── 21-9/
+│   └── 32-9/
+│
+├── Dual-Monitor/
+│
+├── Landscape-Converted/
+│
+├── Other-Orientations/
+│
+├── By-Category/
+│   ├── Nature/
+│   ├── Abstract/
+│   ├── Minimalist/
+│   ├── Architecture/
+│   ├── Technology/
+│   ├── Cars/
+│   ├── Space/
+│   ├── Gaming/
+│   └── Dark-Wallpapers/
+│
+├── Previews/
+│   ├── Desktop/
+│   ├── Portrait/
+│   ├── Ultra-Wide/
+│   └── Contact-Sheets/
+│
+└── Wallpaper-Catalog/
+```
+
+You may refine this structure where necessary, but maintain a logical separation between device orientation, resolution, and wallpaper category.
+
+Avoid unnecessary duplication of image files across folders. Use the catalog or metadata to associate images with multiple categories where appropriate.
+
+## 4. Image Orientation and Conversion
+
+This is an important part of the task.
+
+Inspect every image to determine its actual orientation and whether it is correctly positioned.
+
+### A. Landscape Wallpapers
+
+- Identify all landscape wallpapers.
+- Correct images that have been incorrectly rotated or appear sideways.
+- Ensure their visual composition is suitable for desktop and laptop screens.
+- Preserve the original artwork and aspect ratio.
+
+### B. Portrait Wallpapers
+
+- Identify wallpapers designed for mobile phones and portrait devices.
+- Keep them in the separate `Portrait-Mobile` directory.
+- Do not rotate portrait wallpapers simply to make them fit into the landscape collection.
+- Preserve their original orientation and composition.
+
+### C. Convert Selected Portrait Wallpapers into Landscape Versions
+
+Some portrait wallpapers may be suitable for desktop use.
+
+For these images:
+
+- Preserve the original portrait image.
+- Create a separate landscape version.
+- Use intelligent background extension, generative background expansion where available, or blurred background filling.
+- Preserve the main subject and important visual details.
+- Avoid stretching, distorting, or unnecessarily cropping the artwork.
+- Ensure the resulting landscape image looks natural and professionally composed.
+
+Save these converted versions in:
+
+`Landscape-Converted/`
+
+**Important distinction:** A portrait image should not simply be rotated by 90 degrees and classified as landscape. Conversion must produce a genuinely usable landscape composition without damaging the original artwork.
+
+## 5. Resolution and Image Quality Management
+
+Inspect the actual dimensions of every wallpaper.
+
+Use these classifications:
+
+| Resolution | Dimensions |
+|---|---|
+| 8K UHD | 7680 × 4320 |
+| 4K UHD | 3840 × 2160 |
+| Full HD | 1920 × 1080 |
+| Other | All other dimensions |
+
+Also identify:
+
+- Ultra-wide aspect ratios.
+- Portrait resolutions.
+- Dual-monitor wallpapers.
+- High-resolution images with unusual aspect ratios.
+
+Do not classify images based on filenames or Pinterest descriptions alone.
+
+Use actual image dimensions.
+
+Additional requirements:
+
+- Do not unnecessarily upscale low-resolution images.
+- Do not label upscaled images as genuine native 4K or 8K.
+- Avoid unnecessary JPEG recompression.
+- Preserve transparency where applicable.
+- Maintain the highest practical image quality.
+
+## 6. Duplicate Detection
+
+Implement proper duplicate detection across existing and newly downloaded wallpapers.
+
+Identify:
+
+1. Exact duplicates with different filenames.
+2. Identical images saved in different formats.
+3. Visually similar images with different resolutions.
+4. Cropped or slightly modified versions of the same wallpaper.
+
+Use file hashing for exact duplicates and perceptual hashing or visual comparison for near-duplicates.
+
+Where duplicates exist:
+
+- Retain the highest-quality original.
+- Preserve genuinely useful alternative compositions or resolutions.
+- Avoid keeping unnecessary copies.
+- Record duplicate findings in the catalog.
+- Never automatically delete files without ensuring the retained version is correct and the original is recoverable.
+
+## 7. Smart Wallpaper Categorization
+
+In addition to device orientation and resolution, organize wallpapers by visual theme.
+
+Use categories such as:
+
+- Nature and Landscapes.
+- Mountains and Oceans.
+- Abstract Art.
+- Minimalist.
+- Architecture and Buildings.
+- Technology and Digital Art.
+- Cars and Automobiles.
+- Space and Astronomy.
+- Gaming.
+- Anime and Illustrations.
+- Dark and Black Wallpapers.
+- Luxury and Aesthetic.
+- Cityscapes.
+- Animals.
+- Fantasy and Sci-Fi.
+
+A wallpaper may belong to more than one category.
+
+Avoid creating unnecessary duplicate image files just to place the same wallpaper in multiple categories. Use catalog metadata, tags, or references instead.
+
+## 8. Clean and Consistent File Naming
+
+Rename wallpapers using descriptive, consistent filenames.
+
+Examples:
+
+```text
+abstract-dark-landscape-8k.jpg
+mountain-sunset-landscape-4k.jpg
+minimalist-black-landscape-fhd.jpg
+nature-mobile-portrait-4k.jpg
+futuristic-city-ultrawide-4k.jpg
+```
+
+Requirements:
+
+- Use lowercase filenames.
+- Separate words with hyphens.
+- Avoid random characters and Pinterest-generated identifiers.
+- Include resolution and orientation where useful.
+- Prevent filename collisions.
+- Preserve file extensions correctly.
+
+## 9. Multi-Monitor and Ultra-Wide Wallpapers
+
+Create dedicated categories for wallpapers designed for multiple displays.
+
+### Ultra-Wide Wallpapers
+
+Identify and organize images suitable for:
+
+- 21:9 monitors.
+- 32:9 super-ultrawide monitors.
+
+### Dual-Monitor Wallpapers
+
+Find and organize wallpapers specifically composed for two-monitor setups.
+
+Where possible, distinguish between:
+
+- Single panoramic images spanning two monitors.
+- Separate coordinated wallpapers designed to appear together.
+
+Do not simply stretch standard 16:9 wallpapers to fit ultra-wide displays.
+
+Preserve the original aspect ratio and composition.
+
+## 10. Wallpaper Preview Gallery
+
+I want an easy way to browse the wallpaper collection visually.
+
+Create a simple, standalone HTML wallpaper gallery that displays thumbnails of all wallpapers.
+
+The gallery should include:
+
+- Image thumbnails.
+- Wallpaper name.
+- Resolution.
+- Dimensions.
+- Orientation.
+- Category.
+- Image format.
+- Original or converted status.
+
+### Gallery functionality
+
+Implement:
+
+- Search by filename.
+- Filter by resolution.
+- Filter by orientation.
+- Filter by category.
+- Filter by aspect ratio.
+- Sort by filename and resolution.
+- Click a thumbnail to view the full-size image.
+- Display image details.
+
+The gallery should be responsive and easy to navigate.
+
+It should work locally without requiring an internet connection or external services.
+
+Do not unnecessarily introduce a database or complex framework for this task.
+
+## 11. Generate Contact Sheets
+
+Create visual contact sheets for quick browsing.
+
+Generate separate contact sheets for:
+
+- Desktop landscape wallpapers.
+- Portrait wallpapers.
+- Ultra-wide wallpapers.
+- Dual-monitor wallpapers.
+- Converted landscape wallpapers.
+- Individual major categories where practical.
+
+Each thumbnail should have a readable filename or identifier.
+
+Ensure contact sheets are optimized for easy visual inspection without compromising the original images.
+
+## 12. Create a Wallpaper Catalog
+
+Generate a CSV or JSON catalog containing:
+
+| Field | Description |
+|---|---|
+| ID | Unique wallpaper identifier |
+| Filename | Actual filename |
+| Category | Wallpaper theme |
+| Resolution | 8K, 4K, Full HD, or Other |
+| Width | Actual pixel width |
+| Height | Actual pixel height |
+| Orientation | Landscape, Portrait, or Other |
+| Aspect Ratio | Actual aspect ratio |
+| Format | JPG, PNG, WEBP, etc. |
+| File Size | Actual file size |
+| Source | Original source URL where available |
+| Status | Original or Converted |
+| Duplicate | Duplicate detection status |
+
+The catalog must accurately reflect the actual files.
+
+Keep it updated whenever images are added, converted, renamed, or reorganized.
+
+## 13. Image Processing and Preservation
+
+Use suitable image-processing tools to automate repetitive tasks.
+
+Requirements:
+
+- Preserve original files.
+- Keep converted images separate.
+- Retain image metadata where practical.
+- Avoid unnecessary recompression.
+- Verify that processed images are not corrupted.
+- Ensure thumbnails do not replace original images.
+- Record processing failures instead of silently skipping them.
+
+For any automated rotation, use image orientation metadata where appropriate and verify the result visually.
+
+## 14. Final Quality Assurance
+
+Before completing the task, verify the entire collection.
+
+Check that:
+
+- All existing wallpapers have been inspected.
+- All successfully downloaded wallpapers are organized.
+- Portrait and landscape images are separated.
+- Incorrectly rotated images are corrected.
+- Selected portrait images have suitable landscape versions where possible.
+- No images have been stretched or unnecessarily cropped.
+- Duplicate detection has been performed.
+- Resolution classifications are accurate.
+- Ultra-wide and dual-monitor categories are properly organized.
+- Filenames are clean and consistent.
+- Preview galleries work offline.
+- Contact sheets have been generated.
+- The catalog accurately reflects the collection.
+- Original images have been preserved.
+- No files are missing or corrupted.
+
+## 15. Final Report
+
+When finished, provide a report containing:
+
+1. Total existing wallpapers inspected.
+2. Total new wallpapers downloaded.
+3. Total landscape wallpapers.
+4. Total portrait wallpapers.
+5. Total converted landscape wallpapers.
+6. Total ultra-wide wallpapers.
+7. Total dual-monitor wallpapers.
+8. Total duplicate images identified.
+9. Total duplicates safely removed or consolidated.
+10. Total wallpapers by resolution.
+11. Total wallpapers by category.
+12. Total images successfully processed.
+13. Total images that could not be processed.
+14. Location of the final wallpaper collection.
+15. Location of the HTML preview gallery.
+16. Location of the contact sheets.
+17. Location of the wallpaper catalog.
+
+Clearly report any limitations, failed downloads, or images requiring manual review.
+
+---
+
+## 16. Important Execution Instructions
+
+- Inspect the existing project before making changes.
+- Do not assume all wallpapers are stored in one directory.
+- Do not ignore previously downloaded wallpapers.
+- Do not overwrite original images.
+- Do not sacrifice image quality for quantity.
+- Do not stretch portrait images into landscape images.
+- Do not classify images based on filenames alone.
+- Do not create unnecessary duplicate files.
+- Do not bypass Pinterest access restrictions.
+- Keep the final directory structure simple and understandable.
+- Use automation where it improves efficiency and consistency.
+- Avoid introducing unnecessary dependencies or complex infrastructure.
+
+## 17. ### Important: Download Original, Full-Resolution Images
+
+Always download wallpapers at their **original available file size and highest native resolution**, not compressed thumbnails or low-quality previews.
+
+- Prioritize original 8K, 4K, and Full HD image files.
+- Preserve the original dimensions, aspect ratio, and image quality.
+- Avoid unnecessary compression, resizing, or upscaling.
+- Do not stretch images to fit desktop or laptop screens.
+- Ensure wallpapers remain sharp, clear, and visually appealing when displayed on large monitors.
+- If the original high-resolution file is unavailable, report it rather than silently substituting a low-quality version.
+
+**The goal is to ensure every wallpaper looks crisp and sharp on my displays without appearing stretched, pixelated, blurry, or distorted.**
+
+Final objective: I want one professionally organized wallpaper collection containing high-quality desktop, laptop, mobile, ultra-wide, and dual-monitor wallpapers, with accurate categorization, clean filenames, properly processed images, visual previews, and a searchable catalog.
+
+Treat this as a complete wallpaper library management project, not merely a Pinterest downloading exercise.

@@ -1,0 +1,26 @@
+# library media is production data, protected by tools/backup.py snapshots, not git
+Wallpapers/
+Backups/
+data/*.db
+data/*.db-journal
+
+# staging media (manifests and metadata JSONs ARE tracked)
+scratch/new/
+scratch/staging_hdq/
+scratch/staging_mag/
+scratch/uncat/
+
+# session artifacts
+scratch/archive/
+
+# app
+.venv/
+node_modules/
+dist/
+app/src-tauri/target/
+app/src-tauri/gen/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/

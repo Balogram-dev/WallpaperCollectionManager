@@ -1,0 +1,51 @@
+{
+  "catalog_items": 846,
+  "files_on_disk": 846,
+  "orphans": [],
+  "problems": [],
+  "problem_count": 0,
+  "duplicate_pairs_in_library": [],
+  "missing_thumbnails": 0,
+  "gallery_has_data": true,
+  "contact_sheets": 95,
+  "by_resolution": {
+    "Full-HD": 396,
+    "4K": 82,
+    "8K": 7,
+    "Other-Resolutions": 361
+  },
+  "by_orientation": {
+    "Landscape": 471,
+    "Portrait": 374,
+    "Ultra-Wide": 1
+  },
+  "by_device": {
+    "Desktop-Landscape": 451,
+    "Portrait-Mobile": 374,
+    "Ultra-Wide/21-9": 3,
+    "Other-Orientations": 2,
+    "Landscape-Converted": 16
+  },
+  "by_category": {
+    "Dark": 177,
+    "Nature": 143,
+    "Anime": 142,
+    "Cars": 105,
+    "Animals": 42,
+    "Abstract": 39,
+    "Gaming": 30,
+    "Fantasy": 29,
+    "Portraits": 24,
+    "Cityscapes": 22,
+    "Space": 17,
+    "Quotes": 16,
+    "Technology": 16,
+    "Minimalist": 15,
+    "Luxury": 10,
+    "Sports": 9,
+    "Architecture": 6,
+    "Uncategorized": 4
+  },
+  "converted": 16,
+  "duplicate_groups": 15
+}
