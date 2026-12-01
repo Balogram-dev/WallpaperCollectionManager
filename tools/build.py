@@ -222,6 +222,16 @@ def text_for(m):
 def main():
     inv = json.loads((SCRATCH / "inventory.json").read_text(encoding="utf-8"))
     records = inv["records"]
+
+    # guard: never wipe the library if any inventory entry points at a vanished source.
+    # The count guard below cannot catch this (a stale inventory can still be large).
+    missing = [r["path"] for r in records if not (ROOT / r["path"]).exists()]
+    if missing:
+        sample = "\n  ".join(missing[:5])
+        raise SystemExit(
+            f"REFUSED: {len(missing)} of {len(records)} inventory sources no longer exist, e.g.:\n  {sample}\n"
+            "Run `python tools/scan.py` to rebuild the inventory, or restore the sources, before building.")
+
     # guard: refuse a rebuild that would shrink the library (stale inventory after source deletion)
     cat_path = LIB / "Wallpaper-Catalog" / "catalog.json"
     if cat_path.exists() and "--force" not in sys.argv:

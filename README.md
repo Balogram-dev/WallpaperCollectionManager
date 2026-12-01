@@ -7,8 +7,8 @@ processing pipeline.
 
 - **Desktop app**: Tauri 2 + React + TypeScript + Tailwind (`app/`)
 - **Processing engine**: Python worker, JSON-over-stdio (`worker/`)
-- **Library**: `Wallpapers/` — production data; the app reads it, never writes it
-- **Legacy pipeline**: `tools/` — scan → build → gallery → QA (guarded, provenance)
+- **Library**: `Wallpapers/` — production data and the system of record; the app reads it, never writes it
+- **Legacy pipeline**: `tools/` — scan → build → gallery → QA (guarded, provenance; rebuilds require restored sources)
 - **Offline HTML gallery**: `index.html` + `Wallpapers/Previews/gallery.html` (kept functional, independent of the app)
 
 ## Status
@@ -18,7 +18,17 @@ processing pipeline.
 | 0 | Audit, backup, planning | ✅ done |
 | 1 | App foundation (shell, worker, settings, dashboard) | ✅ done |
 | 2 | Library integration (SQLite import, relationships) | ✅ done |
-| 3–13 | Library browser, scanning, duplicates, classification, devices, editor/batch, downloads, gallery, automation, reports, packaging | next |
+| 3 | Dashboard, library browser, multi-select, favorites, collections | ✅ done |
+| 4 | Image scanning, quality analysis, EXIF, device fit, review queue | ✅ done |
+| 5 | Duplicate detection (exact + perceptual, review decisions) | ✅ done |
+| 6 | Classification, categories/subcategories, metadata review | ✅ done |
+| 7 | Device/multi-monitor profiles, suitability, previews | ✅ done |
+| 8 | Editor Studio + batch jobs (progress, cancel, resume, presets) | ✅ done |
+| 9 | Discovery adapters, download queue, inbox approval, manual import | ✅ done |
+| 10 | Gallery: similar, random, fullscreen, compare, device preview, export | ✅ done |
+| 11 | Automation: inbox validation, thumbnail repair, catalog sync, recovery | ✅ done |
+| 12 | Reports, analytics, CSV/JSON exports | ✅ done |
+| 13 | Packaging: icons, bundle config, build scripts, release docs | ✅ config (installer build pending) |
 
 ## Quick start
 
@@ -40,5 +50,8 @@ cd app && npm install && npm run tauri dev
 1. Originals are never overwritten or deleted by any tool in this repo.
 2. Edits produce separate derivatives linked to their original.
 3. Nothing runs against the library without a snapshot (`tools/backup.py`).
-4. The legacy rebuild (`tools/build.py`) refuses stale inventories that would
-   shrink the library.
+4. The legacy rebuild (`tools/build.py`) refuses stale inventories: it hard-fails
+   if any inventory source is missing, and refuses a rebuild that would shrink
+   the library (`--force` overrides only the shrink check).
+5. New wallpapers are added incrementally (app/worker import), never by
+   rebuilding from the remaining staging files — `Wallpapers/` is canonical.

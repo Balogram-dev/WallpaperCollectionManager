@@ -5,53 +5,68 @@ import {
   CircleDot,
   Compass,
   Copy,
-  Download,
   FileText,
   FolderHeart,
+  Image as ImageIcon,
   Images,
   Layers,
   LayoutDashboard,
   Monitor,
   Moon,
+  ScanLine,
   Settings as SettingsIcon,
   Sun,
   Tags,
   Wand2,
 } from "lucide-react";
 import Dashboard from "./pages/Dashboard";
-import Library from "./pages/Library";
+import Library, { type LibraryPreset } from "./pages/Library";
+import Collections from "./pages/Collections";
+import Quality from "./pages/Quality";
+import Duplicates from "./pages/Duplicates";
+import Categories from "./pages/Categories";
+import Devices from "./pages/Devices";
+import Editor from "./pages/Editor";
+import Batch from "./pages/Batch";
+import Discover from "./pages/Discover";
+import Gallery from "./pages/Gallery";
+import Automation from "./pages/Automation";
+import Reports from "./pages/Reports";
 import SettingsPage from "./pages/Settings";
-import ComingSoon from "./pages/ComingSoon";
-import { workerStatus, type WorkerStatus as Status } from "./lib/tauri";
+import Setup from "./pages/Setup";
+import { libraryStatus, workerStatus, type LibraryStatus, type WorkerStatus as Status } from "./lib/tauri";
 
-type PageId = "dashboard" | "library" | "settings";
+type PageId = "dashboard" | "library" | "gallery" | "quality" | "duplicates" | "categories" | "devices" | "editor" | "batch" | "discover" | "automation" | "reports" | "collections" | "settings";
 
 const NAV: {
   id: string;
   label: string;
   icon: React.ComponentType<{ size?: number | string; className?: string }>;
   page?: PageId;
-  phase?: number;
 }[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, page: "dashboard" },
   { id: "library", label: "Library", icon: Images, page: "library" },
-  { id: "discover", label: "Discover", icon: Compass, phase: 10 },
-  { id: "downloads", label: "Downloads", icon: Download, phase: 9 },
-  { id: "editor", label: "Editor Studio", icon: Wand2, phase: 8 },
-  { id: "batch", label: "Batch Processing", icon: Layers, phase: 8 },
-  { id: "duplicates", label: "Duplicates", icon: Copy, phase: 5 },
-  { id: "categories", label: "Categories", icon: Tags, phase: 6 },
-  { id: "collections", label: "Collections", icon: FolderHeart, phase: 3 },
-  { id: "devices", label: "Devices & Monitors", icon: Monitor, phase: 7 },
-  { id: "automation", label: "Automation", icon: Bot, phase: 11 },
-  { id: "reports", label: "Reports", icon: FileText, phase: 12 },
+  { id: "gallery", label: "Gallery", icon: ImageIcon, page: "gallery" },
+  { id: "quality", label: "Quality Scan", icon: ScanLine, page: "quality" },
+  { id: "discover", label: "Discover", icon: Compass, page: "discover" },
+  { id: "editor", label: "Editor Studio", icon: Wand2, page: "editor" },
+  { id: "batch", label: "Batch Processing", icon: Layers, page: "batch" },
+  { id: "duplicates", label: "Duplicates", icon: Copy, page: "duplicates" },
+  { id: "categories", label: "Categories", icon: Tags, page: "categories" },
+  { id: "collections", label: "Collections", icon: FolderHeart, page: "collections" },
+  { id: "devices", label: "Devices & Monitors", icon: Monitor, page: "devices" },
+  { id: "automation", label: "Automation", icon: Bot, page: "automation" },
+  { id: "reports", label: "Reports", icon: FileText, page: "reports" },
   { id: "settings", label: "Settings", icon: SettingsIcon, page: "settings" },
 ];
 
 export default function App() {
   const [selected, setSelected] = useState<string>("dashboard");
+  const [preset, setPreset] = useState<LibraryPreset | undefined>();
+  const [editorPreset, setEditorPreset] = useState<{ id: string; nonce: number } | undefined>();
   const [dark, setDark] = useState(() => localStorage.getItem("theme") !== "light");
   const [status, setStatus] = useState<Status | null>(null);
+  const [lib, setLib] = useState<LibraryStatus | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -62,11 +77,25 @@ export default function App() {
     workerStatus().then(setStatus).catch(() => setStatus(null));
   }, []);
 
+  const refreshLibrary = useCallback(() => {
+    libraryStatus().then(setLib).catch(() => setLib(null));
+  }, []);
+
+  useEffect(() => {
+    refreshLibrary();
+  }, [refreshLibrary]);
+
   useEffect(() => {
     refreshStatus();
     const t = setInterval(refreshStatus, 20000);
     return () => clearInterval(t);
   }, [refreshStatus]);
+
+  // No library on this PC (or none chosen yet): the app cannot do anything useful
+  // until the collection is downloaded, so first launch is the Setup screen.
+  if (lib && lib.has_library === false) {
+    return <Setup status={lib} onReady={refreshLibrary} />;
+  }
 
   return (
     <div className="flex h-screen bg-neutral-100 text-neutral-900 dark:bg-[#0d0d10] dark:text-neutral-100">
@@ -74,7 +103,7 @@ export default function App() {
         <div className="px-5 pb-3 pt-5">
           <div className="text-[15px] font-semibold tracking-tight">Wallpaper Manager</div>
           <div className="text-xs text-neutral-500 dark:text-neutral-400">
-            1,007-image library
+            {lib?.catalog_count ? `${lib.catalog_count.toLocaleString()} wallpapers` : "personal library"}
           </div>
         </div>
         <nav className="flex-1 overflow-y-auto px-3 pb-4">
@@ -97,11 +126,7 @@ export default function App() {
               >
                 <Icon size={16} />
                 <span className="flex-1">{item.label}</span>
-                {item.phase && (
-                  <span className="rounded-full border border-neutral-200 px-1.5 py-px text-[10px] dark:border-[#26262e]">
-                    P{item.phase}
-                  </span>
-                )}
+
               </button>
             );
           })}
@@ -145,12 +170,30 @@ export default function App() {
 
         <main className="min-h-0 flex-1 overflow-y-auto">
           {selected === "dashboard" && <Dashboard />}
-          {selected === "library" && <Library />}
-          {selected === "settings" && <SettingsPage onWorkerChange={refreshStatus} />}
-          {(() => {
-            const item = NAV.find((n) => n.id === selected);
-            return item?.phase ? <ComingSoon label={item.label} phase={item.phase} /> : null;
-          })()}
+          {selected === "library" && <Library preset={preset} />}
+          {selected === "gallery" && (
+            <Gallery onEdit={(id) => { setEditorPreset({ id, nonce: Date.now() }); setSelected("editor"); }} />
+          )}
+          {selected === "quality" && <Quality />}
+          {selected === "duplicates" && <Duplicates />}
+          {selected === "categories" && <Categories />}
+          {selected === "devices" && <Devices />}
+          {selected === "editor" && <Editor preset={editorPreset} />}
+          {selected === "batch" && <Batch />}
+          {selected === "discover" && <Discover />}
+          {selected === "automation" && <Automation />}
+          {selected === "reports" && <Reports />}
+          {selected === "collections" && (
+            <Collections
+              onOpen={(id) => {
+                setPreset({ collection: id, nonce: Date.now() });
+                setSelected("library");
+              }}
+            />
+          )}
+          {selected === "settings" && (
+            <SettingsPage onWorkerChange={refreshStatus} onLibraryChange={refreshLibrary} />
+          )}
         </main>
       </div>
     </div>

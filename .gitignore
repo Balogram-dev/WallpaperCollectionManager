@@ -20,7 +20,25 @@ dist/
 app/src-tauri/target/
 app/src-tauri/gen/
 
+# secrets (Cloudinary admin credentials); never commit
+.env
+
+# build outputs
+app/src-tauri/binaries/
+build/
+
 # python
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# updater signing key + password (never commit; back them up)
+.secrets/
+
+# generated catalog manifests and admin logs
+data/cloud/
+data/*.log
+
+# editor previews (generated)
+data/previews/
+.vscode/

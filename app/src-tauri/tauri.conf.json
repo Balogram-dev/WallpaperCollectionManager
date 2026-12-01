@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Wallpaper Collection Manager",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "identifier": "com.legendary.wallpapermanager",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -23,19 +23,40 @@
       "csp": null,
       "assetProtocol": {
         "enable": true,
-        "scope": ["**"]
+        "scope": [
+          "**"
+        ]
       }
     }
   },
   "bundle": {
     "active": true,
-    "targets": "all",
+    "targets": [
+      "nsis"
+    ],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
       "icons/128x128@2x.png",
-      "icons/icon.icns",
-      "icons/icon.ico"
-    ]
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "resources": [
+      "binaries/wallpaper-worker-x86_64-pc-windows-msvc.exe"
+    ],
+    "createUpdaterArtifacts": true,
+    "windows": {
+      "nsis": {
+        "installMode": "perMachine"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBDMjQ5RTZDNkVCNUNEM0QKUldROXpiVnViSjRrREZqalJtc0tzVUVENE0xYWdaZ3VpL1Q5c3FJcVhCSUpsM08zYWRGbm1DZDAK",
+      "endpoints": [
+        "https://github.com/Balogram-dev/WallpaperCollectionManager/releases/latest/download/latest.json"
+      ]
+    }
   }
 }

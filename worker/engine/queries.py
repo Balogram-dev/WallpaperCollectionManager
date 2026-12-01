@@ -33,7 +33,8 @@ def dashboard_stats(root=None) -> dict:
         "storage_bytes": q1("SELECT COALESCE(SUM(bytes),0) FROM wallpapers"),
         "categories": q1("SELECT COUNT(DISTINCT category) FROM wallpapers"),
         "manual_categories": q1("SELECT COUNT(*) FROM wallpapers WHERE category_source='manual'"),
-        "favorites": 0, "collections": 0,
+        "favorites": q1("SELECT COUNT(*) FROM favorites"),
+        "collections": q1("SELECT COUNT(*) FROM collections"),
         "duplicate_candidates": q1("SELECT COUNT(*) FROM dup_groups"),
         "missing_titles": q1("SELECT COUNT(*) FROM wallpapers WHERE TRIM(COALESCE(title,''))=''"),
         "review_queue": q1("SELECT COUNT(*) FROM wallpapers WHERE category='Uncategorized'"),
@@ -54,14 +55,21 @@ def library_query(params: dict, root=None) -> dict:
         if params.get(key):
             where.append(f"{col} = ?")
             args.append(params[key])
+    if params.get("favorite"):
+        where.append("EXISTS (SELECT 1 FROM favorites f2 WHERE f2.wallpaper_id=wallpapers.id)")
+    if params.get("collection_id"):
+        where.append("EXISTS (SELECT 1 FROM collection_items ci "
+                     "WHERE ci.wallpaper_id=wallpapers.id AND ci.collection_id=?)")
+        args.append(int(params["collection_id"]))
     sort = SORTS.get(params.get("sort"), "name")
     order = "DESC" if params.get("order") == "desc" else "ASC"
     limit = max(1, min(int(params.get("limit", 200)), 1000))
     offset = max(0, int(params.get("offset", 0)))
-    sql = "SELECT * FROM wallpapers" + (" WHERE " + " AND ".join(where) if where else "")
-    total = _con(root).execute(
-        f"SELECT COUNT(*) FROM ({sql})", args).fetchone()[0]  # noqa: S608 (whitelisted bits only)
+    sql = ("SELECT wallpapers.*, EXISTS(SELECT 1 FROM favorites f "
+           "WHERE f.wallpaper_id=wallpapers.id) AS favorite FROM wallpapers"
+           + (" WHERE " + " AND ".join(where) if where else ""))
     con = _con(root)
+    total = con.execute(f"SELECT COUNT(*) FROM ({sql})", args).fetchone()[0]  # noqa: S608 (whitelisted bits only)
     cur = con.execute(f"{sql} ORDER BY {sort} {order}, name ASC LIMIT ? OFFSET ?",
                       args + [limit, offset])
     cols = [d[0] for d in cur.description]
@@ -78,12 +86,17 @@ def library_item(wid: str, root=None) -> dict:
         con.close()
         raise LookupError(f"no wallpaper with id {wid}")
     item = dict(row)
+    item["favorite"] = bool(con.execute(
+        "SELECT 1 FROM favorites WHERE wallpaper_id=?", (wid,)).fetchone())
     item["derivatives"] = [dict(r) for r in con.execute(
         "SELECT w.* FROM relationships r JOIN wallpapers w ON w.id=r.derivative_id "
         "WHERE r.original_id=?", (wid,))]
     item["originals"] = [dict(r) for r in con.execute(
         "SELECT w.* FROM relationships r JOIN wallpapers w ON w.id=r.original_id "
         "WHERE r.derivative_id=?", (wid,))]
+    item["collections"] = [{"id": r[0], "name": r[1]} for r in con.execute(
+        "SELECT c.id, c.name FROM collection_items ci JOIN collections c ON c.id=ci.collection_id "
+        "WHERE ci.wallpaper_id=? ORDER BY c.name COLLATE NOCASE", (wid,))]
     con.close()
     return item
 

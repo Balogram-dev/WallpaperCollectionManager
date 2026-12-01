@@ -28,6 +28,6 @@ def test_ping_version_and_error_paths():
     ])
     assert [r["id"] for r in res] == [1, 2, 3, 4]
     assert res[0]["ok"] and res[0]["result"]["pong"] is True
-    assert res[1]["result"]["version"].startswith("0.1")
+    assert res[1]["result"]["version"].startswith("0.") and "Phase" in res[1]["result"]["version"]
     assert not res[2]["ok"] and res[2]["error"]["code"] == "NOT_FOUND"
     assert res[3]["ok"]

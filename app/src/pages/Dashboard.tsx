@@ -83,8 +83,8 @@ export default function Dashboard() {
         <StatCard label="Categories" value={fmt.format(stats.categories)} sub={`${stats.manual_categories} manually set`} />
         <StatCard label="4K + 8K" value={fmt.format((stats.by_resolution["4K"] ?? 0) + (stats.by_resolution["8K"] ?? 0))} />
         <StatCard label="Duplicate candidates" value={fmt.format(stats.duplicate_candidates)} sub="groups recorded" />
-        <StatCard label="Favorites" value={fmt.format(stats.favorites)} sub="Phase 3" />
-        <StatCard label="Collections" value={fmt.format(stats.collections)} sub="Phase 3" />
+        <StatCard label="Favorites" value={fmt.format(stats.favorites)} sub="starred wallpapers" />
+        <StatCard label="Collections" value={fmt.format(stats.collections)} sub="user collections" />
         <StatCard
           label="Awaiting review"
           value={fmt.format(stats.review_queue)}

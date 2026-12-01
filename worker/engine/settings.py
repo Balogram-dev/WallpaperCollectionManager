@@ -8,6 +8,18 @@ DEFAULTS = {
     "workerPath": "",
     "libraryPath": "",
     "theme": "dark",
+    # discovery sources: the app never scrapes, and sources without permitted
+    # automated access stay off until the user explicitly enables them
+    "downloadSources": {
+        "wallhaven": True,
+        "hdqwalls": True,
+        "unsplash": True,
+        "pexels": True,
+        "pinterest": False,
+        "magnific": False,
+        "reddit": False,
+        "google": False,
+    },
 }
 
 
